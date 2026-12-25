@@ -1,0 +1,11 @@
+<nav search_view="search" color="#0089FF">
+    <view name="overview" default="true" />
+    <view name="changes" />
+    <view name="logons" />
+    <view name="reads" />
+    <view name="sources" />
+    <view name="guide" />
+    <view name="reports" />
+    <view name="alerts" />
+    <view name="search" />
+</nav>

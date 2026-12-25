@@ -1,0 +1,1222 @@
+<dashboard version="2" theme="dark">
+    <label>Overview</label>
+    <description>Who comes in, what changes and what is deleted.</description>
+    <definition><![CDATA[
+{
+  "title": "ERPNext security",
+  "description": "Who comes in, what changes and what is deleted.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/logons_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/logons",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/reads_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/reads",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/app_home.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## ERPNext security\nWho comes in, what changes and what is deleted.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_11": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/key.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_12": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Failed logons",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_0"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_14": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_15": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/swap.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_16": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Changes",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_1"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_18": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_19": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/alert.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_20": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Bank details changed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_21": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_2"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_22": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_23": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/shield.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_24": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Users and rights changed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_25": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_3"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_26": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_27": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/block.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_28": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Records deleted",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_29": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_4"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_30": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_31": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/down.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_32": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Records read or exported",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_33": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_5"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_34": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColors": [
+          "#0089FF",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Activity"
+    },
+    "viz_35": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "labelDisplay": "valuesAndPercentage",
+        "showDonutHole": true,
+        "seriesColors": [
+          "#0089FF",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Subjects of the changes"
+    },
+    "viz_36": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Last": {
+            "width": 142
+          },
+          "Subject": {
+            "width": 150,
+            "rowBackgroundColors": "> table | seriesByName(\"Subject\") | matchValue(bg_topic)",
+            "rowColors": "> table | seriesByName(\"Subject\") | matchValue(fg_topic)"
+          },
+          "Action": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Action\") | matchValue(bg_action)",
+            "rowColors": "> table | seriesByName(\"Action\") | matchValue(fg_action)"
+          },
+          "Record": {
+            "width": 200
+          },
+          "Type of record": {
+            "width": 200
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Changes to check first",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_topic": [
+          {
+            "match": "Bank details",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Users and rights",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Payroll",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Payments",
+            "value": "#7A5F1C"
+          }
+        ],
+        "fg_topic": [
+          {
+            "match": "Bank details",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Users and rights",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Payroll",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Payments",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_action": [
+          {
+            "match": "failure",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "success",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "deleted",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "created",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "modified",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "blocked",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "allowed",
+            "value": "#2C5E2B"
+          }
+        ],
+        "fg_action": [
+          {
+            "match": "failure",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "success",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "deleted",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "created",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "modified",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "blocked",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "allowed",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`erp_events`\n| fillnull value=\"-\" src action event_class topic\n| stats count as n max(_time) as last by event_class action topic user src object_category object",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "k_0": {
+      "type": "ds.chain",
+      "name": "k_0",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"authentication\" AND action=\"failure\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_1": {
+      "type": "ds.chain",
+      "name": "k_1",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"change\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_2": {
+      "type": "ds.chain",
+      "name": "k_2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"change\" AND topic=\"Bank details\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_3": {
+      "type": "ds.chain",
+      "name": "k_3",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"change\" AND topic=\"Users and rights\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_4": {
+      "type": "ds.chain",
+      "name": "k_4",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"change\" AND action=\"deleted\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_5": {
+      "type": "ds.chain",
+      "name": "k_5",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(event_class=\"data_access\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "s1": {
+      "type": "ds.search",
+      "name": "s1",
+      "options": {
+        "query": "`erp_events`\n| eval kind=case(event_class=\"authentication\",\"Logons\",event_class=\"change\",\"Changes\",event_class=\"data_access\",\"Reads\",true(),\"Other\")\n| timechart count by kind",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| where event_class=\"change\"\n| stats sum(n) as changes by topic\n| table topic changes"
+      }
+    },
+    "s3": {
+      "type": "ds.chain",
+      "name": "s3",
+      "options": {
+        "extend": "base",
+        "query": "| where event_class=\"change\" AND (topic!=\"Other\" OR action=\"deleted\")\n| eval rank=case(topic=\"Bank details\",0,topic=\"Users and rights\",1,topic=\"Payroll\",1,topic=\"Payments\",2,action=\"deleted\",3,true(),4)\n| sort 200 rank, - last\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval obj=object\n| table last topic action user obj object_category n\n| rename last AS \"Last\", topic AS \"Subject\", action AS \"Action\", user AS \"User\", obj AS \"Record\", object_category AS \"Type of record\", n AS \"Events\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-7d@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1086,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 280,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 508,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 634,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_27",
+        "type": "block",
+        "position": {
+          "x": 972,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_28",
+        "type": "block",
+        "position": {
+          "x": 998,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_29",
+        "type": "block",
+        "position": {
+          "x": 966,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_30",
+        "type": "block",
+        "position": {
+          "x": 1195,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_31",
+        "type": "block",
+        "position": {
+          "x": 1207,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_32",
+        "type": "block",
+        "position": {
+          "x": 1233,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_33",
+        "type": "block",
+        "position": {
+          "x": 1201,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_34",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_35",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_36",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 612,
+          "w": 1400,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

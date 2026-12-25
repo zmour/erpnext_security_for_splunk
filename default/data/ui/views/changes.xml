@@ -1,0 +1,524 @@
+<dashboard version="2" theme="dark">
+    <label>Changes</label>
+    <description>By person, by type of record and by subject.</description>
+    <definition><![CDATA[
+{
+  "title": "Changes",
+  "description": "By person, by type of record and by subject.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/changes_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/logons_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/logons",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/reads_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/reads",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/app_swap.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Changes\nBy person, by type of record and by subject.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0089FF"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Who changes the most"
+    },
+    "viz_11": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#F8BE34"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Types of record"
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Last": {
+            "width": 142
+          },
+          "Subject": {
+            "width": 150,
+            "rowBackgroundColors": "> table | seriesByName(\"Subject\") | matchValue(bg_topic)",
+            "rowColors": "> table | seriesByName(\"Subject\") | matchValue(fg_topic)"
+          },
+          "Action": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Action\") | matchValue(bg_action)",
+            "rowColors": "> table | seriesByName(\"Action\") | matchValue(fg_action)"
+          },
+          "Record": {
+            "width": 200
+          },
+          "Type of record": {
+            "width": 200
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Changes",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_topic": [
+          {
+            "match": "Bank details",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Users and rights",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Payroll",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Payments",
+            "value": "#7A5F1C"
+          }
+        ],
+        "fg_topic": [
+          {
+            "match": "Bank details",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Users and rights",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Payroll",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Payments",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_action": [
+          {
+            "match": "failure",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "success",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "deleted",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "created",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "modified",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "blocked",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "allowed",
+            "value": "#2C5E2B"
+          }
+        ],
+        "fg_action": [
+          {
+            "match": "failure",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "success",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "deleted",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "created",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "modified",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "blocked",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "allowed",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`erp_events`\n| where event_class=\"change\"\n| fillnull value=\"-\" action topic\n| stats count as n max(_time) as last by topic action user object object_category",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s1": {
+      "type": "ds.chain",
+      "name": "s1",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as changes by user\n| sort 10 - changes\n| table user changes"
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as changes by object_category\n| sort 10 - changes\n| table object_category changes"
+      }
+    },
+    "s3": {
+      "type": "ds.chain",
+      "name": "s3",
+      "options": {
+        "extend": "base",
+        "query": "| sort 500 - last\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval obj=object\n| table last topic action user obj object_category n\n| rename last AS \"Last\", topic AS \"Subject\", action AS \"Action\", user AS \"User\", obj AS \"Record\", object_category AS \"Type of record\", n AS \"Events\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-7d@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 994,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 280,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 508,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 634,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 690,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 166,
+          "w": 700,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 1400,
+          "h": 480
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

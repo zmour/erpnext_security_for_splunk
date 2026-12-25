@@ -1,0 +1,446 @@
+<dashboard version="2" theme="dark">
+    <label>Sources</label>
+    <description>What arrives, for the last 7 days. An empty line means that a source is not connected yet.</description>
+    <definition><![CDATA[
+{
+  "title": "Sources",
+  "description": "What arrives, for the last 7 days. An empty line means that a source is not connected yet.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/logons_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/logons",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/reads_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/reads",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/sources_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erpnext_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erpnext_security_for_splunk/icons/app_layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Sources\nWhat arrives, for the last 7 days. An empty line means that a source is not connected yet.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 110,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Source type": {
+            "width": 210
+          },
+          "Use": {
+            "width": 260
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Coverage",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Receiving",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Late",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Silent",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Not connected",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Receiving",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Late",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Silent",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Not connected",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 110,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Source type": {
+            "width": 210
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Hosts, the most silent first",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Receiving",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Late",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Silent",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Not connected",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Receiving",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Late",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Silent",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Not connected",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| tstats count as n max(_time) as last where `erp_index` sourcetype IN (erpnext:activity, erpnext:version, erpnext:export) earliest=-7d by sourcetype host\n| eval minutes=round((now()-last)/60), status=case(minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\")",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "s1": {
+      "type": "ds.chain",
+      "name": "s1",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as n dc(host) as hosts max(last) as last min(minutes) as minutes by sourcetype\n| append\n    [| makeresults\n    | eval sourcetype=split(\"erpnext:activity,erpnext:version,erpnext:export\",\",\")\n    | mvexpand sourcetype\n    | eval n=0, hosts=0\n    | table sourcetype n hosts ]\n| stats max(n) as n max(hosts) as hosts max(last) as last max(minutes) as minutes by sourcetype\n| eval status=case(n=0,\"Not connected\",minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\"), use=case(sourcetype=\"erpnext:activity\",\"Logons\",sourcetype=\"erpnext:version\",\"Versions of the documents\",sourcetype=\"erpnext:export\",\"Exports and prints\")\n| sort 0 sourcetype\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status sourcetype use n hosts last minutes\n| rename status AS \"Status\", sourcetype AS \"Source type\", use AS \"Use\", n AS \"Events\", hosts AS \"Hosts\", last AS \"Last\", minutes AS \"Silent for (min)\""
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| sort 200 - minutes\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status host sourcetype n last minutes\n| rename status AS \"Status\", host AS \"Host\", sourcetype AS \"Source type\", n AS \"Events\", last AS \"Last\", minutes AS \"Silent for (min)\""
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 914,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 280,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 508,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 634,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 500,
+          "w": 1400,
+          "h": 380
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
